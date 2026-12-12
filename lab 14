@@ -1,0 +1,179 @@
+
+// ==========================================
+// EXPERIMENT 28: NULL SAFETY
+// ==========================================
+
+fun nullSafetyDemo() {
+
+    println("========== EXPERIMENT 28 ==========")
+
+    // 1. Nullable and non-nullable variables
+    val name: String = "Rahul"
+    val nullableName: String? = null
+
+    println("\n--- Nullable and Non-Nullable ---")
+    println("Non-nullable Name: $name")
+    println("Nullable Name: $nullableName")
+
+    // A non-nullable String cannot be assigned null.
+    // val errorName: String = null  // Compile-time error
+
+    // 2. Safe call operator
+    println("\n--- Safe Call Operator ---")
+    println("Name Length: ${nullableName?.length}")
+
+    // 3. Elvis operator
+    println("\n--- Elvis Operator ---")
+    val displayName = nullableName ?: "Unknown"
+    println("Display Name: $displayName")
+
+    // 4. Not-null assertion operator
+    println("\n--- Not-Null Assertion Operator ---")
+
+    try {
+        val result = nullableName!!.length
+        println("Length: $result")
+    } catch (e: NullPointerException) {
+        println("Exception Caught: ${e.message}")
+        println("Cannot access length because value is null.")
+    }
+}
+
+
+// ==========================================
+// EXPERIMENT 29: COLLECTIONS
+// ==========================================
+
+data class Student(
+    val name: String,
+    val course: String,
+    val percentage: Double
+)
+
+fun collectionsDemo() {
+
+    println("\n========== EXPERIMENT 29 ==========")
+
+    // 1. LIST - Mutable and Read-only
+
+    println("\n--- LIST ---")
+
+    val readOnlyList = listOf(10, 20, 30, 40)
+    println("Read-only List: $readOnlyList")
+    println("Contains 20: ${readOnlyList.contains(20)}")
+    println("Element at index 1: ${readOnlyList[1]}")
+
+    val mutableList = mutableListOf(10, 20, 30, 40)
+    mutableList.add(50)
+    mutableList.remove(20)
+
+    println("Mutable List after add and remove: $mutableList")
+
+
+    // 2. SET - Mutable and Read-only
+
+    println("\n--- SET ---")
+
+    val readOnlySet = setOf(10, 20, 30, 40)
+    println("Read-only Set: $readOnlySet")
+    println("Contains 20: ${readOnlySet.contains(20)}")
+
+    val mutableSet = mutableSetOf(10, 20, 30, 40)
+    mutableSet.add(50)
+    mutableSet.remove(20)
+
+    println("Mutable Set after add and remove: $mutableSet")
+
+
+    // 3. MAP - Mutable and Read-only
+
+    println("\n--- MAP ---")
+
+    val readOnlyMap = mapOf(
+        1 to "Rahul",
+        2 to "Amit",
+        3 to "Priya"
+    )
+
+    println("Read-only Map: $readOnlyMap")
+    println("Value at key 2: ${readOnlyMap[2]}")
+    println("Contains key 1: ${readOnlyMap.containsKey(1)}")
+
+    val mutableMap = mutableMapOf(
+        1 to "Rahul",
+        2 to "Amit",
+        3 to "Priya"
+    )
+
+    mutableMap[4] = "Neha"
+    mutableMap.remove(2)
+
+    println("Mutable Map after add and remove: $mutableMap")
+
+
+    // 4. MAP, FILTER AND REDUCE
+
+    println("\n--- FUNCTIONAL TRANSFORMATIONS ---")
+
+    val numbers = listOf(1, 2, 3, 4, 5, 6)
+
+    println("Original List: $numbers")
+
+    val mapped = numbers.map { it * it }
+    println("Map (Squares): $mapped")
+
+    val filtered = numbers.filter { it % 2 == 0 }
+    println("Filter (Even Numbers): $filtered")
+
+    val reduced = numbers.reduce { total, number ->
+        total + number
+    }
+
+    println("Reduce (Sum): $reduced")
+
+
+    // 5. SORT STUDENTS BY PERCENTAGE
+
+    println("\n--- SORT STUDENTS ---")
+
+    val students = listOf(
+        Student("Rahul", "BCA", 85.5),
+        Student("Amit", "MCA", 90.0),
+        Student("Priya", "BCA", 78.5),
+        Student("Neha", "MCA", 95.0),
+        Student("Karan", "BCA", 65.0)
+    )
+
+    println("Original Students:")
+    students.forEach { println(it) }
+
+    val sortedStudents = students.sortedByDescending { it.percentage }
+
+    println("\nStudents Sorted by Percentage:")
+    sortedStudents.forEach { println(it) }
+
+
+    // 6. GROUP COLLECTION USING groupBy
+
+    println("\n--- GROUP STUDENTS BY COURSE ---")
+
+    val groupedStudents = students.groupBy { it.course }
+
+    groupedStudents.forEach { (course, studentList) ->
+        println("\nCourse: $course")
+        studentList.forEach { println(it) }
+    }
+}
+
+
+// ==========================================
+// MAIN FUNCTION
+// ==========================================
+
+fun main() {
+
+    nullSafetyDemo()
+
+    collectionsDemo()
+
+}
