@@ -1,0 +1,159 @@
+
+;; ==========================================
+;; EXPERIMENT 20: JAVA INTEROPERABILITY
+;; ==========================================
+
+(println "========== EXPERIMENT 20 ==========")
+
+;; 1. Calling Java static methods using dot notation
+
+(println "\n--- JAVA STATIC METHODS ---")
+
+(println "Absolute Value:" (Math/abs -25))
+(println "Square Root:" (Math/sqrt 144))
+(println "Current Time in Milliseconds:"
+         (System/currentTimeMillis))
+
+
+;; 2. Creating Java object instances
+
+(println "\n--- JAVA ARRAYLIST ---")
+
+(def java-list (new java.util.ArrayList))
+
+;; 3. Invoking Java instance methods
+
+(.add java-list "Apple")
+(.add java-list "Banana")
+(.add java-list "Mango")
+
+(println "Java ArrayList:" java-list)
+(println "First Element:" (.get java-list 0))
+(println "Size:" (.size java-list))
+
+(.remove java-list "Banana")
+
+(println "After Removing Banana:" java-list)
+
+
+;; Creating Java HashMap
+
+(println "\n--- JAVA HASHMAP ---")
+
+(def java-map (new java.util.HashMap))
+
+(.put java-map "Name" "Rahul")
+(.put java-map "Age" 20)
+(.put java-map "City" "Delhi")
+
+(println "Java HashMap:" java-map)
+(println "Name:" (.get java-map "Name"))
+
+(.put java-map "Age" 21)
+
+(println "After Updating Age:" java-map)
+
+
+;; 4. Converting between Clojure and Java collections
+
+(println "\n--- COLLECTION CONVERSION ---")
+
+;; Clojure vector to Java ArrayList
+(def clj-vector [10 20 30 40])
+(def converted-java-list
+  (java.util.ArrayList. clj-vector))
+
+(println "Clojure Vector:" clj-vector)
+(println "Converted Java List:" converted-java-list)
+
+;; Java ArrayList to Clojure vector
+(def converted-clj-vector
+  (vec java-list))
+
+(println "Java List:" java-list)
+(println "Converted Clojure Vector:" converted-clj-vector)
+
+;; Clojure map to Java HashMap
+(def clj-map {:name "Amit" :age 22})
+(def converted-java-map
+  (java.util.HashMap. clj-map))
+
+(println "Clojure Map:" clj-map)
+(println "Converted Java Map:" converted-java-map)
+
+;; Java HashMap to Clojure map
+(def converted-clj-map
+  (into {} java-map))
+
+(println "Java Map:" java-map)
+(println "Converted Clojure Map:" converted-clj-map)
+
+
+
+;; ==========================================
+;; EXPERIMENT 23: EXCEPTION HANDLING
+;; ==========================================
+
+(println "\n========== EXPERIMENT 23 ==========")
+
+
+;; 1. ArithmeticException
+
+(println "\n--- ARITHMETIC EXCEPTION ---")
+
+(try
+  (let [result (/ 10 0)]
+    (println "Result:" result))
+
+  (catch ArithmeticException e
+    (println "Caught Arithmetic Exception:"
+             (.getMessage e)))
+
+  (finally
+    (println "Arithmetic Exception Handling Completed.")))
+
+
+;; 2. NullPointerException
+
+(println "\n--- NULL POINTER EXCEPTION ---")
+
+(try
+  (let [^String value nil]
+    (.length value))
+
+  (catch NullPointerException e
+    (println "Caught Null Pointer Exception:"
+             (.getMessage e)))
+
+  (finally
+    (println "Null Pointer Exception Handling Completed.")))
+
+
+;; 3. Custom Exception using ex-info
+
+(println "\n--- CUSTOM EXCEPTION ---")
+
+(defn check-age [age]
+  (if (< age 18)
+    (throw (ex-info "Age must be 18 or above."
+                    {:age age
+                     :type :invalid-age}))
+    (println "Eligible for registration.")))
+
+
+(try
+  (check-age 15)
+
+  (catch clojure.lang.ExceptionInfo e
+    (println "Caught Custom Exception:")
+    (println "Error Message:" (ex-message e))
+    (println "Error Data:" (ex-data e))
+
+    ;; Graceful recovery
+    (println "Recovery: Please enter a valid age."))
+
+  (finally
+    (println "Custom Exception Handling Completed.")))
+
+
+(println "\nProgram Completed Successfully.")
