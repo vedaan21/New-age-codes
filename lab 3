@@ -1,0 +1,128 @@
+EXPERIMENT 5
+package main
+
+import "fmt"
+
+// Function that accepts a pointer and modifies the original variable
+func modifyValue(ptr *int) {
+	*ptr = 100
+}
+
+// Structure declaration
+type Student struct {
+	name  string
+	marks int
+}
+
+func main() {
+
+	// (1) Pointer declaration, referencing and dereferencing
+	fmt.Println("===== POINTER REFERENCING AND DEREFERENCING =====")
+
+	num := 50
+
+	// Print original value
+	fmt.Println("Original Value:", num)
+
+	// Print memory address using &
+	fmt.Println("Memory Address:", &num)
+
+	// Create a pointer
+	ptr := &num
+
+	// Access value using *
+	fmt.Println("Value using Pointer:", *ptr)
+
+	// (2) Modify original variable using pointer
+	fmt.Println("\n===== MODIFYING VALUE USING POINTER =====")
+
+	fmt.Println("Before Modification:", num)
+
+	modifyValue(ptr)
+
+	fmt.Println("After Modification:", num)
+
+	// (3) Allocate a struct using new()
+	fmt.Println("\n===== STRUCT USING POINTER =====")
+
+	studentPtr := new(Student)
+
+	// Assign values through the pointer
+	studentPtr.name = "Rahul"
+	studentPtr.marks = 85
+
+	fmt.Println("Student Name:", studentPtr.name)
+	fmt.Println("Student Marks:", studentPtr.marks)
+
+	// Modify struct fields through the pointer
+	studentPtr.name = "Amit"
+	studentPtr.marks = 95
+
+	fmt.Println("\nAfter Modifying Structure:")
+	fmt.Println("Student Name:", studentPtr.name)
+	fmt.Println("Student Marks:", studentPtr.marks)
+}
+
+
+
+
+
+EXPERIMENT 4 
+
+
+package main
+
+import "fmt"
+
+// Define Person structure
+type Person struct {
+	Name   string
+	Age    int
+	Job    string
+	Salary float64
+}
+
+// Method to read data into Person structure
+func (p *Person) ReadData() {
+	fmt.Print("Enter Name: ")
+	fmt.Scanln(&p.Name)
+
+	fmt.Print("Enter Age: ")
+	fmt.Scanln(&p.Age)
+
+	fmt.Print("Enter Job: ")
+	fmt.Scanln(&p.Job)
+
+	fmt.Print("Enter Salary: ")
+	fmt.Scanln(&p.Salary)
+}
+
+// Method to display Person details
+func (p Person) DisplayData() {
+	fmt.Println("\n----- Person Details -----")
+	fmt.Println("Name:", p.Name)
+	fmt.Println("Age:", p.Age)
+	fmt.Println("Job:", p.Job)
+	fmt.Printf("Salary: %.2f\n", p.Salary)
+}
+
+func main() {
+
+	// Create first Person object
+	var person1 Person
+
+	fmt.Println("Enter First Person Details:")
+	person1.ReadData()
+
+	// Create second Person object
+	var person2 Person
+
+	fmt.Println("\nEnter Second Person Details:")
+	person2.ReadData()
+
+	// Display both Person objects
+	fmt.Println("\n===== PERSON INFORMATION =====")
+
+	person1.DisplayData()
+	person2.DisplayData()
+}
