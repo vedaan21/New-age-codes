@@ -1,0 +1,156 @@
+EXPERIMENT 6 
+
+package main
+
+import (
+	"fmt"
+	"time"
+)
+
+// Function to calculate squares
+func calculateSquare(ch chan string) {
+	fmt.Println("Square Goroutine Started")
+
+	time.Sleep(2 * time.Second)
+
+	result := 5 * 5
+	ch <- fmt.Sprintf("Square of 5 = %d", result)
+
+	fmt.Println("Square Goroutine Completed")
+}
+
+// Function to calculate cubes
+func calculateCube(ch chan string) {
+	fmt.Println("Cube Goroutine Started")
+
+	time.Sleep(1 * time.Second)
+
+	result := 3 * 3 * 3
+	ch <- fmt.Sprintf("Cube of 3 = %d", result)
+
+	fmt.Println("Cube Goroutine Completed")
+}
+
+// Function to calculate Fibonacci number
+func calculateFibonacci(ch chan string) {
+	fmt.Println("Fibonacci Goroutine Started")
+
+	time.Sleep(1500 * time.Millisecond)
+
+	a, b := 0, 1
+	for i := 0; i < 7; i++ {
+		a, b = b, a+b
+	}
+
+	ch <- fmt.Sprintf("7th Fibonacci number = %d", a)
+
+	fmt.Println("Fibonacci Goroutine Completed")
+}
+
+func main() {
+	fmt.Println("===== CONCURRENT TASKS =====")
+
+	// Create a channel
+	ch := make(chan string)
+
+	// Launch three goroutines
+	go calculateSquare(ch)
+	go calculateCube(ch)
+	go calculateFibonacci(ch)
+
+	// Collect and print results
+	fmt.Println("\nResults received in main:")
+
+	for i := 0; i < 3; i++ {
+		result := <-ch
+		fmt.Println(result)
+	}
+
+	fmt.Println("\nAll Goroutines Completed!")
+}
+
+
+
+EXPERIMENT 7
+
+package main
+
+import (
+	"fmt"
+	"math"
+	"strings"
+)
+
+// Function for division
+func divide(a, b float64) (float64, error) {
+	if b == 0 {
+		return 0, fmt.Errorf("division error: cannot divide by zero")
+	}
+	return a / b, nil
+}
+
+// Function for square root
+func squareRoot(num float64) (float64, error) {
+	if num < 0 {
+		return 0, fmt.Errorf("square root error: negative number is not allowed")
+	}
+	return math.Sqrt(num), nil
+}
+
+// Function to validate input
+func validateInput(input string) error {
+	if strings.TrimSpace(input) == "" {
+		return fmt.Errorf("input error: input cannot be empty")
+	}
+	return nil
+}
+
+func main() {
+	fmt.Println("===== ERROR HANDLING IN GO =====")
+
+	// Division example
+	fmt.Println("\n1. Division:")
+	result, err := divide(10, 2)
+	if err != nil {
+		fmt.Println("Error:", err)
+	} else {
+		fmt.Println("Result:", result)
+	}
+
+	// Division by zero
+	result, err = divide(10, 0)
+	if err != nil {
+		fmt.Println("Error:", err)
+	}
+
+	// Square root example
+	fmt.Println("\n2. Square Root:")
+	sqrt, err := squareRoot(25)
+	if err != nil {
+		fmt.Println("Error:", err)
+	} else {
+		fmt.Println("Result:", sqrt)
+	}
+
+	// Negative square root
+	sqrt, err = squareRoot(-9)
+	if err != nil {
+		fmt.Println("Error:", err)
+	}
+
+	// Empty input example
+	fmt.Println("\n3. Input Validation:")
+	err = validateInput("Hello")
+	if err != nil {
+		fmt.Println("Error:", err)
+	} else {
+		fmt.Println("Valid input")
+	}
+
+	err = validateInput("")
+	if err != nil {
+		fmt.Println("Error:", err)
+	}
+
+	fmt.Println("\nProgram Completed!")
+}
