@@ -1,0 +1,57 @@
+
+package main
+
+import "fmt"
+
+func main() {
+
+	// PART 1: SLICE OPERATIONS
+	fmt.Println("===== SLICE OPERATIONS =====")
+
+	// Create a slice
+	students := []string{"Amit", "Rahul", "Priya"}
+	fmt.Println("Original Slice:", students)
+
+	// Add an element
+	students = append(students, "Neha")
+	fmt.Println("After Adding Neha:", students)
+
+	// Remove an element by index (remove index 1)
+	index := 1
+	students = append(students[:index], students[index+1:]...)
+	fmt.Println("After Removing Index 1:", students)
+
+	// Update an element at index 1
+	students[1] = "Sneha"
+	fmt.Println("After Updating Index 1:", students)
+
+	// PART 2: MAP OPERATIONS
+	fmt.Println("\n===== MAP OPERATIONS =====")
+
+	// Create a map
+	marks := map[string]int{
+		"Maths":     85,
+		"Science":   90,
+		"English":   88,
+	}
+	fmt.Println("Original Map:", marks)
+
+	// Insert a new key-value pair
+	marks["Computer"] = 95
+	fmt.Println("After Inserting Computer:", marks)
+
+	// Delete a key-value pair
+	delete(marks, "Science")
+	fmt.Println("After Deleting Science:", marks)
+
+	// Lookup a value
+	value, exists := marks["Maths"]
+
+	if exists {
+		fmt.Println("Lookup Maths:", value)
+	} else {
+		fmt.Println("Maths not found")
+	}
+
+	fmt.Println("Final Map:", marks)
+}
