@@ -1,0 +1,97 @@
+EXPERIMENT 13 
+
+open System
+
+// Task 1: Calculate square
+let task1 = async {
+    printfn "Task 1 Started: Calculating Square"
+    do! Async.Sleep(2000)
+    let result = 5 * 5
+    printfn "Task 1 Completed"
+    return sprintf "Square of 5 = %d" result
+}
+
+// Task 2: Calculate cube
+let task2 = async {
+    printfn "Task 2 Started: Calculating Cube"
+    do! Async.Sleep(1000)
+    let result = 3 * 3 * 3
+    printfn "Task 2 Completed"
+    return sprintf "Cube of 3 = %d" result
+}
+
+// Task 3: Calculate sum
+let task3 = async {
+    printfn "Task 3 Started: Calculating Sum"
+    do! Async.Sleep(1500)
+    let result = 10 + 20 + 30
+    printfn "Task 3 Completed"
+    return sprintf "Sum of numbers = %d" result
+}
+
+// Execute all tasks concurrently
+printfn "===== ASYNCHRONOUS PARALLEL EXECUTION ====="
+
+let tasks = [| task1; task2; task3 |]
+
+let results =
+    tasks
+    |> Async.Parallel
+    |> Async.RunSynchronously
+
+// Display results
+printfn "\n===== FINAL RESULTS ====="
+
+results
+|> Array.iter (printfn "%s")
+
+printfn "\nAll asynchronous tasks completed!"
+
+
+
+
+EXPERIMENT 12
+
+// Two different lists
+let list1 = [1; 2; 3; 4; 5]
+let list2 = [6; 7; 8; 9; 10]
+
+printfn "===== HIGHER ORDER FUNCTIONS ====="
+
+// Part 1: List.map - Square each element
+printfn "\n--- LIST.MAP ---"
+
+let squares1 = List.map (fun x -> x * x) list1
+let squares2 = List.map (fun x -> x * x) list2
+
+printfn "Original List 1: %A" list1
+printfn "Squared List 1: %A" squares1
+
+printfn "Original List 2: %A" list2
+printfn "Squared List 2: %A" squares2
+
+// Part 2: List.filter - Select even numbers
+printfn "\n--- LIST.FILTER ---"
+
+let even1 = List.filter (fun x -> x % 2 = 0) list1
+let even2 = List.filter (fun x -> x % 2 = 0) list2
+
+printfn "Original List 1: %A" list1
+printfn "Even Numbers 1: %A" even1
+
+printfn "Original List 2: %A" list2
+printfn "Even Numbers 2: %A" even2
+
+// Part 3: List.fold - Calculate sum
+printfn "\n--- LIST.FOLD ---"
+
+let sum1 = List.fold (fun acc x -> acc + x) 0 list1
+let sum2 = List.fold (fun acc x -> acc + x) 0 list2
+
+printfn "Original List 1: %A" list1
+printfn "Sum of List 1: %d" sum1
+
+printfn "Original List 2: %A" list2
+printfn "Sum of List 2: %d" sum2
+
+printfn "\nAll operations completed!"
