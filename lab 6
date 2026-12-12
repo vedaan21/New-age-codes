@@ -1,0 +1,141 @@
+EXPERIMENT 9 - A
+
+open System
+
+// Read marks of four subjects
+printfn "===== MARKS AND DIVISION CLASSIFICATION ====="
+
+printf "Enter marks for Subject 1: "
+let m1 = float (Console.ReadLine())
+
+printf "Enter marks for Subject 2: "
+let m2 = float (Console.ReadLine())
+
+printf "Enter marks for Subject 3: "
+let m3 = float (Console.ReadLine())
+
+printf "Enter marks for Subject 4: "
+let m4 = float (Console.ReadLine())
+
+// Calculate percentage
+let total = m1 + m2 + m3 + m4
+let percentage = total / 4.0
+
+// Determine division using pattern matching
+let division =
+    match percentage with
+    | p when p >= 60.0 -> "First Division"
+    | p when p >= 50.0 -> "Second Division"
+    | p when p >= 40.0 -> "Third Division"
+    | _ -> "Fail"
+
+// Display results
+printfn "\nTotal Marks: %.2f / 400.00" total
+printfn "Percentage: %.2f%%" percentage
+printfn "Division: %s" division
+
+
+
+
+EXPERIMENT 9-B
+
+open System
+
+// Recursive function to check prime number
+let isPrime n =
+    let rec check divisor =
+        if n <= 1 then
+            false
+        elif divisor * divisor > n then
+            true
+        elif n % divisor = 0 then
+            false
+        else
+            check (divisor + 1)
+
+    check 2
+
+// Main program
+printfn "===== PRIME NUMBER CHECKER ====="
+
+printf "Enter a number: "
+let number = int (Console.ReadLine())
+
+if isPrime number then
+    printfn "%d is a Prime Number." number
+else
+    printfn "%d is Not a Prime Number." number
+
+
+
+EXPERIMENT 10
+
+open System
+open System.Text.RegularExpressions
+
+// Function to reverse a string
+let reverseString (str: string) =
+    new string(Array.rev (str.ToCharArray()))
+
+// Function to check palindrome
+let isPalindrome (str: string) =
+    str = reverseString str
+
+// Function to transform a string using pattern matching
+let transformString (str: string) =
+    if str |> Seq.forall Char.IsLetter && str.Length > 0 then
+        str.ToUpper()
+    elif str.Length > 0 && str |> Seq.forall Char.IsDigit then
+        str + str
+    else
+        str
+
+// Function to validate email
+let isValidEmail (email: string) =
+    Regex.IsMatch(
+        email,
+        @"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"
+    )
+
+// Main program
+printfn "===== STRING PROCESSING ====="
+
+// Part 1: Reverse and palindrome
+printfn "\n--- REVERSE AND PALINDROME ---"
+
+let strings = ["madam"; "hello"; "level"]
+
+strings
+|> List.iter (fun str ->
+    printfn "Original: %s" str
+    printfn "Reversed: %s" (reverseString str)
+    printfn "Palindrome: %b\n" (isPalindrome str)
+)
+
+// Part 2: String transformation
+printfn "--- STRING TRANSFORMATION ---"
+
+let inputs = ["hello"; "1234"; "abc123"]
+
+inputs
+|> List.iter (fun str ->
+    printfn "Original: %s" str
+    printfn "Transformed: %s\n" (transformString str)
+)
+
+// Part 3: Email validation
+printfn "--- EMAIL VALIDATION ---"
+
+let emails = [
+    "student@gmail.com"
+    "hello123@yahoo.com"
+    "invalid-email"
+]
+
+emails
+|> List.iter (fun email ->
+    if isValidEmail email then
+        printfn "%s : Valid Email" email
+    else
+        printfn "%s : Invalid Email" email
+)
