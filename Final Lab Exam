@@ -1,0 +1,81 @@
+
+================ Q1 – GO PROGRAM ================
+
+package main
+
+import "fmt"
+
+type Book struct {
+    Title  string
+    Price  float64
+    Copies int
+}
+
+// Value receiver: calculates total value.
+func (b Book) TotalValue() float64 {
+    return b.Price * float64(b.Copies)
+}
+
+// Pointer receiver: modifies the original Book's Price.
+func (b *Book) ApplyDiscount(percent float64) {
+    b.Price = b.Price - (b.Price * percent / 100)
+    // Pointer receiver is needed to modify the original Book.
+}
+
+func main() {
+    book1 := Book{"Go Programming", 500, 3}
+    book2 := Book{"Kotlin Basics", 600, 2}
+
+    fmt.Println("Book 1 Total Value:", book1.TotalValue())
+    fmt.Println("Book 2 Total Value:", book2.TotalValue())
+
+    book1.ApplyDiscount(10)
+
+    fmt.Println("\nAfter 10% Discount:")
+    fmt.Println("New Price:", book1.Price)
+    fmt.Println("New Total Value:", book1.TotalValue())
+}
+
+
+================ Q4 – KOTLIN PROGRAM ================
+
+data class Student(val name: String, val percentage: Double)
+
+fun main() {
+    val students = listOf(
+        Student("Asha", 82.5),
+        Student("Ravi", 35.0),
+        Student("Meena", 67.0),
+        Student("John", 48.5)
+    )
+
+    // (a) Students who passed
+    val passed = students
+        .filter { it.percentage >= 40 }
+        .map { it.name }
+
+    println("Passed Students: $passed")
+
+    // (b) Sort by percentage in descending order
+    val sorted = students.sortedByDescending { it.percentage }
+
+    println("\nStudents Sorted by Percentage:")
+    sorted.forEach {
+        println("${it.name}: ${it.percentage}")
+    }
+
+    // (c) Calculate average percentage
+    val average = students.map { it.percentage }.average()
+
+    println("\nAverage Percentage: $average")
+
+    // (d) Group students into Pass and Fail
+    val groups = students.groupBy {
+        if (it.percentage >= 40) "Pass" else "Fail"
+    }
+
+    println("\nNumber of Students in Each Group:")
+    groups.forEach { (status, list) ->
+        println("$status: ${list.size}")
+    }
+}
