@@ -1,0 +1,224 @@
+EXPERIMENT 14
+
+open System
+
+// Base class
+[<AbstractClass>]
+type Shape() =
+    abstract member Area: unit -> float
+
+// Derived class: Circle
+type Circle(radius: float) =
+    inherit Shape()
+
+    override this.Area() =
+        Math.PI * radius * radius
+
+// Derived class: Rectangle
+type Rectangle(length: float, width: float) =
+    inherit Shape()
+
+    override this.Area() =
+        length * width
+
+// Create objects
+let circle = Circle(5.0)
+let rectangle = Rectangle(10.0, 4.0)
+
+// Demonstrate polymorphism
+let shapes: Shape list =
+    [ circle :> Shape
+      rectangle :> Shape ]
+
+// Call the overridden method
+for shape in shapes do
+    printfn "Area = %.2f" (shape.Area())
+
+
+EXPERIMENT 15
+
+
+open System
+open Microsoft.Data.Sqlite
+open MongoDB.Driver
+
+// EXPERIMENT 14: OOP - Classes, Objects and Inheritance
+
+[<AbstractClass>]
+type Shape() =
+    abstract member Area: unit -> float
+
+type Circle(radius: float) =
+    inherit Shape()
+
+    override this.Area() =
+        Math.PI * radius * radius
+
+type Rectangle(length: float, width: float) =
+    inherit Shape()
+
+    override this.Area() =
+        length * width
+
+
+// EXPERIMENT 15: Database CRUD Operations
+
+// Student class used by both databases
+type Student() =
+    member val Id = 0 with get, set
+    member val Name = "" with get, set
+    member val Age = 0 with get, set
+
+
+// SQLite helper function
+let executeSQLite (connection: SqliteConnection) sql parameters =
+    use command = connection.CreateCommand()
+    command.CommandText <- sql
+
+    for name, value in parameters do
+        command.Parameters.AddWithValue(name, value) |> ignore
+
+    command.ExecuteNonQuery() |> ignore
+
+
+// Display SQLite records
+let readSQLite (connection: SqliteConnection) =
+    use command = connection.CreateCommand()
+    command.CommandText <- "SELECT Id, Name, Age FROM Students"
+
+    use reader = command.ExecuteReader()
+
+    printfn "\nSQLite Student Records:"
+
+    while reader.Read() do
+        printfn "ID: %d, Name: %s, Age: %d"
+            (reader.GetInt32(0))
+            (reader.GetString(1))
+            (reader.GetInt32(2))
+
+
+// SQLite CRUD operations
+let sqliteCRUD() =
+    printfn "\n========== SQLITE CRUD =========="
+
+    use connection = new SqliteConnection("Data Source=students.db")
+    connection.Open()
+
+    executeSQLite connection
+        "CREATE TABLE IF NOT EXISTS Students (Id INTEGER PRIMARY KEY, Name TEXT, Age INTEGER)"
+        []
+
+    // Remove previous test record so the program can run again
+    executeSQLite connection "DELETE FROM Students WHERE Id = 1" []
+
+    // CREATE
+    executeSQLite connection
+        "INSERT INTO Students (Id, Name, Age) VALUES (@id, @name, @age)"
+        [("@id", box 1); ("@name", box "Rahul"); ("@age", box 20)]
+
+    printfn "\nAfter CREATE:"
+    readSQLite connection
+
+    // READ
+    printfn "\nAfter READ:"
+    readSQLite connection
+
+    // UPDATE
+    executeSQLite connection
+        "UPDATE Students SET Name = @name, Age = @age WHERE Id = @id"
+        [("@name", box "Rahul Sharma"); ("@age", box 21); ("@id", box 1)]
+
+    printfn "\nAfter UPDATE:"
+    readSQLite connection
+
+    // DELETE
+    executeSQLite connection
+        "DELETE FROM Students WHERE Id = @id"
+        [("@id", box 1)]
+
+    printfn "\nAfter DELETE:"
+    readSQLite connection
+
+
+// MongoDB CRUD operations
+let mongoCRUD() =
+    printfn "\n========== MONGODB CRUD =========="
+
+    let client = MongoClient("mongodb://localhost:27017")
+    let database = client.GetDatabase("CollegeDB")
+    let collection = database.GetCollection<Student>("Students")
+
+    let filter = Builders<Student>.Filter.Eq("Id", 1)
+
+    // Remove previous test record so the program can run again
+    collection.DeleteOne(filter) |> ignore
+
+    // CREATE
+    let student = Student()
+    student.Id <- 1
+    student.Name <- "Amit"
+    student.Age <- 22
+
+    collection.InsertOne(student)
+
+    printfn "\nAfter CREATE:"
+    let createdStudent = collection.Find(filter).FirstOrDefault()
+
+    if not (isNull createdStudent) then
+        printfn "ID: %d, Name: %s, Age: %d"
+            createdStudent.Id createdStudent.Name createdStudent.Age
+
+    // READ
+    printfn "\nAfter READ:"
+    let readStudent = collection.Find(filter).FirstOrDefault()
+
+    if not (isNull readStudent) then
+        printfn "ID: %d, Name: %s, Age: %d"
+            readStudent.Id readStudent.Name readStudent.Age
+
+    // UPDATE
+    let update =
+        Builders<Student>.Update
+            .Set("Name", "Amit Kumar")
+            .Set("Age", 23)
+
+    collection.UpdateOne(filter, update) |> ignore
+
+    printfn "\nAfter UPDATE:"
+    let updatedStudent = collection.Find(filter).FirstOrDefault()
+
+    if not (isNull updatedStudent) then
+        printfn "ID: %d, Name: %s, Age: %d"
+            updatedStudent.Id updatedStudent.Name updatedStudent.Age
+
+    // DELETE
+    collection.DeleteOne(filter) |> ignore
+
+    printfn "\nAfter DELETE:"
+    let deletedStudent = collection.Find(filter).FirstOrDefault()
+
+    if isNull deletedStudent then
+        printfn "No student record found."
+
+
+// MAIN PROGRAM
+[<EntryPoint>]
+let main argv =
+
+    // Experiment 14: OOP
+    printfn "========== EXPERIMENT 14: OOP =========="
+
+    let shapes: Shape list =
+        [
+            Circle(5.0) :> Shape
+            Rectangle(10.0, 5.0) :> Shape
+        ]
+
+    for shape in shapes do
+        printfn "Area: %.2f" (shape.Area())
+
+    // Experiment 15: Database CRUD
+    sqliteCRUD()
+    mongoCRUD()
+
+    0
